@@ -12,7 +12,7 @@ species = fasta_formatting[2]
 formatted_sequence = "".join(fasta_formatting[3:]).upper()
 
 header = f"{accession} {gene_name} {species}"
-FASTA_sequence = "\n".join(formatted_sequence [i:i+500] for i in range(0, len(formatted_sequence), 500))
+FASTA_sequence = "\n".join(formatted_sequence [i:i+100] for i in range(0, len(formatted_sequence), 100))
 print(header)
 print(FASTA_sequence)
 
