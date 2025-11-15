@@ -11,8 +11,15 @@ species = fasta_formatting[2]
 
 formatted_sequence = "".join(fasta_formatting[3:]).upper()
 
-header = f"{accession} {gene_name} {species}"
+header = f">{accession} {gene_name} {species}"
 FASTA_sequence = "\n".join(formatted_sequence [i:i+100] for i in range(0, len(formatted_sequence), 100))
-print(header)
-print(FASTA_sequence)
+
+FASTA_output = f"{header}\n{FASTA_sequence}"
+print(FASTA_output)
+
+outputfile = r"C:\BIOINFORMATICS-WORKSPACE\GitHub.com\Sreelakshmi-2000\PROJECT-6\PROJECT-6\output.fasta"
+with open(outputfile, "w") as outfile:
+    outfile.write(FASTA_output)
+
+print(f"\nFASTA file saved to: {outputfile}")
 
